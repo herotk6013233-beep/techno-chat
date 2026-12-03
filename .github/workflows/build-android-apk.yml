@@ -29,7 +29,7 @@ jobs:
         run: npm install
 
       - name: Prepare web files
-        run: node scripts/copy-web.js
+        run: node copy-web.js
 
       - name: Add Android
         run: npx cap add android
