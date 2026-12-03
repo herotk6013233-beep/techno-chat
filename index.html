@@ -1,42 +1,147 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07142d"><meta name="description" content="تكنو شات - تواصل أسهل، أقرب إليك">
-  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=4">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07142d">
+  <meta name="description" content="تكنو شات - تواصل أسهل، أقرب إليك">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css?v=5">
   <title>تكنو شات | Techno Chat</title>
 </head>
 <body>
   <main class="app-shell">
-    <header class="topbar"><div class="brand"><span class="brand-mark">T</span><div><b>تكنو شات</b><small>Techno Chat</small></div></div><button id="logoutBtn" class="ghost hidden">تسجيل الخروج</button></header>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">T</span>
+        <div><b>تكنو شات</b><small>Techno Chat</small></div>
+      </div>
+      <button id="logoutBtn" class="ghost hidden">تسجيل الخروج</button>
+    </header>
+
     <section id="authView" class="auth-view">
-      <div class="hero-logo">💬</div><h1>أهلاً بك في تكنو شات</h1><p class="muted">تواصل أسهل.. أقرب إليك</p>
+      <div class="hero-logo">💬</div>
+      <h1>أهلاً بك في تكنو شات</h1>
+      <p class="muted">تواصل أسهل.. أقرب إليك</p>
+
       <form id="authForm" class="panel auth-form">
-        <label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
-        <label>كلمة المرور<input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="6 أحرف على الأقل"></label>
-        <div class="row"><button id="loginBtn" class="primary" type="submit">تسجيل الدخول</button><button id="signupBtn" class="secondary" type="button">إنشاء حساب</button></div>
+        <label>
+          البريد الإلكتروني
+          <input id="email" type="email" autocomplete="email"
+                 required placeholder="name@example.com">
+        </label>
+
+        <label>
+          كلمة المرور
+          <input id="password" type="password" minlength="6"
+                 autocomplete="current-password" required
+                 placeholder="6 أحرف على الأقل">
+        </label>
+
+        <div class="row">
+          <button id="loginBtn" class="primary" type="submit">تسجيل الدخول</button>
+          <button id="signupBtn" class="secondary" type="button">إنشاء حساب</button>
+        </div>
+
+        <button id="forgotPasswordBtn" type="button" class="ghost"
+                style="width:100%;margin-top:12px">
+          نسيت كلمة المرور؟
+        </button>
+
         <p id="authMessage" class="message"></p>
       </form>
-      <p class="tiny muted">نسخة تأسيسية: تسجيل بالبريد وكلمة المرور. تسجيل الهاتف والبصمة والمكالمات تُضاف بعد إعداد الخادم.</p>
+
+      <p class="tiny muted">
+        تسجيل بالبريد وكلمة المرور. ميزات الهاتف والبصمة والمكالمات
+        تُضاف بعد إعداد الخادم.
+      </p>
     </section>
+
+    <!-- استعادة كلمة المرور -->
+    <section id="recoveryView" class="auth-view hidden">
+      <div class="hero-logo">🔐</div>
+      <h1>تعيين كلمة مرور جديدة</h1>
+      <p class="muted">أدخل كلمة المرور الجديدة لحسابك.</p>
+
+      <form id="recoveryForm" class="panel auth-form">
+        <label>
+          كلمة المرور الجديدة
+          <input id="newPassword" type="password" minlength="6"
+                 autocomplete="new-password" required
+                 placeholder="6 أحرف على الأقل">
+        </label>
+
+        <label>
+          تأكيد كلمة المرور
+          <input id="confirmPassword" type="password" minlength="6"
+                 autocomplete="new-password" required
+                 placeholder="أعد كتابة كلمة المرور">
+        </label>
+
+        <button class="primary" type="submit" style="width:100%">
+          حفظ كلمة المرور الجديدة
+        </button>
+
+        <p id="recoveryMessage" class="message"></p>
+      </form>
+    </section>
+
     <section id="chatView" class="chat-view hidden">
       <aside class="sidebar panel">
-        <div class="section-title"><h2>المحادثات</h2><span class="online-dot"></span></div>
-        <div class="new-chat"><input id="userSearch" placeholder="ابحث عن مستخدم بالبريد"><button id="searchBtn" class="primary small">بحث</button></div>
+        <div class="section-title">
+          <h2>المحادثات</h2>
+          <span class="online-dot"></span>
+        </div>
+
+        <div class="new-chat">
+          <input id="userSearch" placeholder="ابحث عن مستخدم بالبريد">
+          <button id="searchBtn" class="primary small">بحث</button>
+        </div>
+
         <div id="searchResults" class="search-results"></div>
-        <div id="chatList" class="chat-list"><p class="muted">لا توجد محادثات بعد.</p></div>
-        <div class="current-user"><span class="avatar">أ</span><span id="currentEmail"></span></div>
+        <div id="chatList" class="chat-list">
+          <p class="muted">لا توجد محادثات بعد.</p>
+        </div>
+
+        <div class="current-user">
+          <span class="avatar">أ</span>
+          <span id="currentEmail"></span>
+        </div>
       </aside>
+
       <section class="conversation panel">
-        <div id="emptyState" class="empty-state"><div class="hero-logo">✦</div><h2>ابدأ محادثة جديدة</h2><p class="muted">ابحث عن مستخدم لبدء التواصل.</p></div>
+        <div id="emptyState" class="empty-state">
+          <div class="hero-logo">✦</div>
+          <h2>ابدأ محادثة جديدة</h2>
+          <p class="muted">ابحث عن مستخدم لبدء التواصل.</p>
+        </div>
+
         <div id="activeChat" class="hidden active-chat">
-          <div class="chat-heading"><button id="backBtn" class="ghost mobile-only">رجوع</button><span class="avatar">م</span><div><b id="chatTitle">المحادثة</b><small class="muted">محادثة خاصة</small></div></div>
+          <div class="chat-heading">
+            <button id="backBtn" class="ghost mobile-only">رجوع</button>
+            <span class="avatar">م</span>
+            <div>
+              <b id="chatTitle">المحادثة</b>
+              <small class="muted">محادثة خاصة</small>
+            </div>
+          </div>
+
           <div id="messages" class="messages"></div>
-          <form id="sendForm" class="composer"><input id="messageInput" maxlength="4000" placeholder="اكتب رسالتك..." autocomplete="off"><button class="primary" type="submit">إرسال</button></form>
+
+          <form id="sendForm" class="composer">
+            <input id="messageInput" maxlength="4000"
+                   placeholder="اكتب رسالتك..." autocomplete="off">
+            <button class="primary" type="submit">إرسال</button>
+          </form>
         </div>
       </section>
     </section>
-    <footer>© تكنو شات — نسخة تأسيسية قابلة للتطوير</footer>
+
+    <footer>© تكنو شات — نسخة قابلة للتطوير</footer>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=4"></script>
-</body></html>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
