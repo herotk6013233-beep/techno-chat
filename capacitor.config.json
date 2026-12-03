@@ -1,0 +1,8 @@
+{
+  "appId": "com.technochat.app",
+  "appName": "Techno Chat",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
